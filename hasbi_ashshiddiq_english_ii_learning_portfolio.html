@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="English II Final Learning Portfolio (Meeting 15) by Hasbi Ashshiddiq — D3 Teknik Informatika 2C, Politeknik Negeri Indramayu." />
+  <title>Hasbi Ashshiddiq — English II Learning Portfolio</title>
+
+  <!-- Editorial-Tech Typography with System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-canvas: #FAFAFB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --bg-accent-soft: #EFF6FF;
+      --bg-highlight-soft: #EEF2FF;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --border-subtle: #E5E7EB;
+      --border-strong: #CBD5E1;
+
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-text: #FFFFFF;
+
+      --badge-me-bg: #EEF2FF;
+      --badge-me-text: #4338CA;
+      --badge-me-border: #C7D2FE;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --nav-height: 64px;
+      --max-width: 1120px;
+      --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --bg-accent-soft: rgba(37, 99, 235, 0.15);
+      --bg-highlight-soft: rgba(99, 102, 241, 0.16);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --border-subtle: #1F2937;
+      --border-strong: #334155;
+
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-text: #FFFFFF;
+
+      --badge-me-bg: rgba(99, 102, 241, 0.2);
+      --badge-me-text: #A5B4FC;
+      --badge-me-border: rgba(129, 140, 248, 0.35);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       STICKY MINIMALIST NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-height);
+      background-color: rgba(250, 250, 251, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    [data-theme="dark"] .navbar {
+      background-color: rgba(11, 17, 32, 0.85);
+    }
+
+    .navbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1.5px solid var(--accent);
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-text);
+    }
+
+    .btn-icon {
+      width: 36px;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 48px 0 40px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+    }
+
+    .hero-summary {
+      max-width: 680px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0 0 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions .btn {
+      height: 40px;
+      padding: 0 16px;
+      font-size: 13.5px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Editorial Portrait Card */
+    .portrait-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      padding: 10px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .portrait-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-subtle);
+      cursor: zoom-in;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 280ms ease;
+    }
+
+    .portrait-frame:hover .portrait-img {
+      transform: scale(1.02);
+    }
+
+    .portrait-overlay-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .portrait-frame:hover .portrait-overlay-actions,
+    .portrait-frame:focus-within .portrait-overlay-actions {
+      opacity: 1;
+    }
+
+    .portrait-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .portrait-action-btn:hover {
+      background: rgba(37, 99, 235, 0.92);
+    }
+
+    .portrait-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 6px 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .portrait-caption strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 17, 32, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeIn 160ms ease-out;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: min(90vw, 540px);
+      max-height: 88vh;
+      cursor: default;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: #E2E8F0;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODULE EXPLORER CONTROLS
+       ========================================================================== */
+    .explorer {
+      padding: 44px 0 56px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .view-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--bg-accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       GRID VIEW CARDS
+       ========================================================================== */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .module-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .meeting-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .my-group-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--badge-me-bg);
+      color: var(--badge-me-text);
+      border: 1px solid var(--badge-me-border);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin: 0 0 8px;
+    }
+
+    .card-excerpt {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .card-cta {
+      color: var(--accent);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       FULL SYLLABUS READER VIEW
+       ========================================================================== */
+    .reader-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .reader-article {
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .reader-meta .tag-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .reader-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-primary);
+    }
+
+    .reader-presenters {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       RICH STUDY NOTES CONTENT STYLES (Shared by Modal & Full Reader)
+       ========================================================================== */
+    .notes-body h4 {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 20px 0 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .notes-body h4:first-child {
+      margin-top: 0;
+    }
+
+    .notes-body p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+    }
+
+    .notes-body ul, .notes-body ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .notes-body li {
+      margin-bottom: 6px;
+    }
+
+    .notes-body li strong {
+      color: var(--text-primary);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .notes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .notes-table th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .notes-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .notes-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-accent-soft);
+      border-left: 3px solid var(--accent);
+      margin: 12px 0 16px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .callout-mono {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      white-space: pre-wrap;
+      margin: 12px 0 16px;
+      color: var(--text-primary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .takeaway-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE READER MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 160ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: slideUp 180ms ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-progress {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       REFLECTION SECTION & FOOTER
+       ========================================================================== */
+    .reflection {
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .reflection-card {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      margin-top: 18px;
+    }
+
+    .reflection-text p {
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+
+    .reflection-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .competency-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .competency-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+    }
+
+    .competency-item strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .competency-item span {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .site-footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .footer-link {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .portrait-card {
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reflection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .portrait-overlay-actions {
+        opacity: 1;
+      }
+      .nav-links {
+        display: none;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .reader-article, .reflection-card {
+        padding: 20px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT / PDF STYLES
+       ========================================================================== */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-canvas: #FFFFFF;
+        --bg-surface: #FFFFFF;
+        --bg-subtle: #F8FAFC;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --border-subtle: #CBD5E1;
+      }
+
+      .navbar, .controls-bar, .view-toggle, .modal-backdrop, .lightbox-backdrop, .card-cta, .hero-actions, .portrait-overlay-actions {
+        display: none !important;
+      }
+
+      body {
+        font-size: 11pt;
+        background: #FFFFFF;
+      }
+
+      .hero {
+        padding: 16px 0 20px;
+      }
+
+      .reader-article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #CBD5E1;
+        margin-bottom: 16px;
+      }
+
+      .reflection-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#overview" class="brand" aria-label="Hasbi Portfolio Home">
+        <img
+          src="portofolio.jpeg"
+          alt="Hasbi Ashshiddiq"
+          class="brand-avatar profile-photo-sync"
+          onerror="this.onerror=null;this.src='https://placehold.co/120x120/1e3a5f/ffffff?text=HA';"
+        />
+        <span>Hasbi.Portfolio</span>
+        <span class="brand-sub">/ English II</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#modules" class="nav-link">12 Modules</a>
+        <a href="#reflection" class="nav-link">Reflection</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" type="button" aria-label="Toggle light and dark theme" title="Toggle Theme">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="printBtn" class="btn btn-primary" type="button" title="Print or Save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge">English II • Final Portfolio &amp; Demo (Meeting 15)</div>
+            <h1 class="hero-title">Hasbi Ashshiddiq</h1>
+            <p class="hero-summary">
+              A structured academic and technical English learning portfolio documenting all 12 syllabus modules completed during the English II course—spanning thesis abstract writing, software documentation literacy, grammar practice, presentation delivery, workplace correspondence, and IT interview mastery.
+            </p>
+
+            <div class="meta-strip">
+              <div class="meta-item"><strong>NIM:</strong> 2503025</div>
+              <div class="meta-item"><strong>Class:</strong> D3TI-2C</div>
+              <div class="meta-item"><strong>Institution:</strong> Politeknik Negeri Indramayu</div>
+              <div class="meta-item"><strong>Lecturer:</strong> Mr. Didi</div>
+              <div class="meta-item">
+                <strong>GitHub:</strong>
+                <a href="https://github.com/xhasby18" target="_blank" rel="noopener noreferrer" class="footer-link">@xhasby18</a>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#modules" class="btn btn-primary">Explore 12 Modules →</a>
+              <button id="heroPrintBtn" class="btn" type="button">Print / Save PDF</button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">12 Modules</div>
+                <div class="stat-label">Meetings 2–7 &amp; 9–14</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">5 Skill Pillars</div>
+                <div class="stat-label">Writing, Reading, Speaking &amp; Career</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">100% Syllabus</div>
+                <div class="stat-label">Chronological order • Group 10</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="portrait-card" aria-label="Student Profile Photo">
+            <div id="portraitFrame" class="portrait-frame" role="button" tabindex="0" aria-label="Click to expand profile photo">
+              <img
+                id="heroPortraitImg"
+                src="portofolio.jpeg"
+                alt="Hasbi Ashshiddiq at Politeknik Negeri Indramayu"
+                class="portrait-img profile-photo-sync"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/1e3a5f/ffffff?text=Hasbi+Ashshiddiq';"
+              />
+              <div class="portrait-overlay-actions">
+                <button id="swapPhotoBtn" class="portrait-action-btn" type="button" title="Test swapping photo locally">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Replace Photo</span>
+                </button>
+              </div>
+            </div>
+            <input id="photoUploadInput" type="file" accept="image/*" hidden />
+            <div class="portrait-caption">
+              <span><strong>Hasbi Ashshiddiq</strong> • 2503025</span>
+              <span>Polindra • TI 2C</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE MODULE EXPLORER
+         ====================================================================== -->
+    <section id="modules" class="explorer">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Chronological Syllabus Modules</h2>
+            <p class="section-desc">Explore all 12 modules by category, search key concepts, or switch to Full Syllabus Reader View.</p>
+          </div>
+
+          <div class="view-toggle" role="tablist" aria-label="View Mode">
+            <button id="gridViewBtn" class="view-btn active" type="button" role="tab" aria-selected="true">Grid View</button>
+            <button id="readerViewBtn" class="view-btn" type="button" role="tab" aria-selected="false">Full Syllabus Reader</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" class="search-input" type="text" placeholder="Search concepts (e.g., IMRAD, STAR, Tuckman, Redis, Skimming)..." aria-label="Search syllabus modules" />
+            <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">✕</button>
+          </div>
+
+          <div id="filterPills" class="filter-pills" role="group" aria-label="Filter by category"></div>
+        </div>
+
+        <!-- Grid View Container -->
+        <div id="modulesGrid" class="modules-grid"></div>
+
+        <!-- Full Syllabus Reader Container -->
+        <div id="readerList" class="reader-list" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         REFLECTION & COMPETENCY SYNTHESIS
+         ====================================================================== -->
+    <section id="reflection" class="reflection">
+      <div class="container">
+        <div class="reflection-card">
+          <h2 class="section-title">Final Reflection &amp; Competency Synthesis</h2>
+          <p class="section-desc">Connecting English II learning outcomes to real-world Informatics Engineering practice.</p>
+
+          <div class="reflection-grid">
+            <div class="reflection-text">
+              <p>
+                Completing all twelve modules of English II has reshaped how I view English as an Informatics Engineering student. Rather than treating it as an isolated language subject, this course demonstrated that clear, structured English is an operational engineering tool—from reading official API references and SDK documentation without relying blindly on auto-translators, to drafting concise thesis abstracts using Hyland’s Five-Move Model and IMRAD.
+              </p>
+              <p>
+                Presenting as part of <strong>Group 10 (Presentation Skills)</strong> reinforced how preparation, verbal clarity, nonverbal presence, and uncluttered visual aids work together when pitching software or IoT projects. Equally valuable were the modules on professional email etiquette, structured progress reporting, Tuckman’s group discussion dynamics, and the S.T.A.R. and Stoic IT interview frameworks—equipping me to communicate calmly, defend architectural trade-offs, and collaborate effectively in academic and future engineering teams.
+              </p>
+            </div>
+
+            <div class="competency-list">
+              <div class="competency-item">
+                <strong>Technical Documentation Literacy</strong>
+                <span>Skimming, scanning, intensive reading, and parsing official docs &amp; ADRs.</span>
+              </div>
+              <div class="competency-item">
+                <strong>Academic &amp; Workplace Writing</strong>
+                <span>150–300 word thesis abstracts, polite emails, and ethical progress reports.</span>
+              </div>
+              <div class="competency-item">
+                <strong>Technical Pitching &amp; Presentations</strong>
+                <span>Structured storytelling, visual aids, and calm Q&amp;A handling.</span>
+              </div>
+              <div class="competency-item">
+                <strong>Collaborative &amp; Interview Readiness</strong>
+                <span>Consensus discussions, S.T.A.R. storytelling, and resilient IT interviews.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <img
+          src="portofolio.jpeg"
+          alt="Hasbi Ashshiddiq"
+          class="footer-avatar profile-photo-sync"
+          onerror="this.onerror=null;this.src='https://placehold.co/120x120/1e3a5f/ffffff?text=HA';"
+        />
+        <span>Hasbi Ashshiddiq • 2503025 • D3TI-2C Politeknik Negeri Indramayu • English II Final Portfolio</span>
+      </div>
+      <div>
+        GitHub: <a href="https://github.com/xhasby18" target="_blank" rel="noopener noreferrer" class="footer-link">github.com/xhasby18</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PHOTO LIGHTBOX MODAL
+       ======================================================================== -->
+  <div id="lightboxBackdrop" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Expanded Profile Photo">
+    <div class="lightbox-content">
+      <button id="closeLightboxBtn" class="lightbox-close" type="button" aria-label="Close photo preview">✕</button>
+      <img
+        id="lightboxImg"
+        src="portofolio.jpeg"
+        alt="Hasbi Ashshiddiq at Politeknik Negeri Indramayu"
+        class="lightbox-img profile-photo-sync"
+        onerror="this.onerror=null;this.src='https://placehold.co/600x750/1e3a5f/ffffff?text=Hasbi+Ashshiddiq';"
+      />
+      <div class="lightbox-caption">Hasbi Ashshiddiq (2503025) — D3 Informatics Engineering 2C, Politeknik Negeri Indramayu</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE READER MODAL
+       ======================================================================== -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modalProgress" class="modal-progress">Module 01 of 12</div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalSub" class="modal-sub"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-icon" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="modalBody" class="modal-body notes-body"></div>
+
+      <div class="modal-footer">
+        <button id="prevModuleBtn" class="btn" type="button">← Previous</button>
+        <span class="kbd-hint">Keys: ← / → to navigate • Esc to close</span>
+        <button id="nextModuleBtn" class="btn btn-primary" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & INTERACTIVE LOGIC (VANILLA JS)
+       ======================================================================== -->
+  <script>
+    const MODULES = [
+      {
+        id: 1,
+        number: "Module 01",
+        meeting: "Meeting 2",
+        category: "Academic Writing",
+        group: "Group 8",
+        presenters: "Alexander Raynanda W, Neza Shendio Nugraha",
+        title: "Academic & Technical Writing: Writing a Thesis Abstract",
+        excerpt: "Blending scholarly rigor with technical precision to write standalone 150–300 word thesis abstracts using Hyland's Five-Move Model and IMRAD.",
+        keywords: ["IMRAD", "Hyland", "Five-Move", "Abstract", "Thesis", "Academic Writing", "Technical Writing", "APA", "MLA", "Keywords", "Simple Present", "Simple Past", "Present Perfect"],
+        content: `
+          <h4>Academic vs. Technical Writing</h4>
+          <p>A thesis abstract blends both styles: it uses academic rigor (formal tone, evidence) and technical precision (clear structure, concise language).</p>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Dimension</th><th>Academic Writing</th><th>Technical Writing</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Tone &amp; Style</strong></td><td>Formal, scholarly tone</td><td>Clear, precise, factual, direct tone</td></tr>
+                <tr><td><strong>Audience</strong></td><td>Researchers &amp; academics</td><td>Specific end-users</td></tr>
+                <tr><td><strong>Focus</strong></td><td>Theory, analysis, evidence-based argumentation</td><td>Practical application, sequential step-by-step logic</td></tr>
+                <tr><td><strong>Formatting</strong></td><td>Structured with citations (APA/MLA)</td><td>Uses visuals, tables, and structured formats</td></tr>
+                <tr><td><strong>Goal</strong></td><td>Contribute to knowledge &amp; persuade via argument</td><td>Inform or instruct through clarity</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Thesis Abstract Core Definition &amp; Structure</h4>
+          <p>A thesis abstract is a concise, standalone summary of an entire research paper written in <strong>one unbroken paragraph of 150–300 words</strong> covering Purpose, Method, Results, and Conclusion.</p>
+          <ul>
+            <li><strong>Hyland's Five-Move Model (aligned with IMRAD):</strong> Move 1 <em>Introduction</em> (context) → Move 2 <em>Purpose</em> (objective) → Move 3 <em>Method</em> (research design) → Move 4 <em>Product</em> (key findings) → Move 5 <em>Conclusion</em> (implications).</li>
+            <li><strong>Types of Abstract:</strong> <em>Informative</em> (full summary including results &amp; conclusion), <em>Descriptive</em> (topic, purpose, and scope only), and <em>Structured</em> (labeled sections: Background, Objective, Methods, Results, Conclusion).</li>
+          </ul>
+
+          <h4>Technical Requirements &amp; 8 Writing Steps</h4>
+          <ul>
+            <li><strong>Format:</strong> 150–300 words, single paragraph, Times New Roman 12pt or Arial 11pt, double-spaced, 1-inch margins, no headings/bullets, plus 3–5 <em>Keywords</em> below.</li>
+            <li><strong>Voice &amp; Prohibitions:</strong> Passive or clear active voice; avoid first-person pronouns (<em>I/we</em>), citations, tables/figures, and undefined abbreviations.</li>
+            <li><strong>8 Steps:</strong> 1. Background → 2. Purpose → 3. Methods → 4. Results → 5. Conclusion → 6. Keywords → 7. Revision → 8. Proofreading.</li>
+            <li><strong>Verb Tenses:</strong> <em>Simple Present</em> (facts, purpose, conclusions), <em>Simple Past</em> (methods, procedures, data, completed findings), <em>Present Perfect</em> (connecting prior research to current study).</li>
+          </ul>
+
+          <h4>Annotated Example Abstract</h4>
+          <div class="callout">
+            <strong>[Background]</strong> The growing demand for self-service printing in university settings has prompted institutions to explore more efficient document management solutions. <strong>[Purpose]</strong> This study aims to analyze student usage patterns of self-service printing kiosks and evaluate their impact on academic productivity. <strong>[Method]</strong> A mixed-method approach was employed, combining a survey of 120 undergraduate students with observational data collected over one semester. <strong>[Results]</strong> Findings indicate that 78% of students preferred self-service kiosks over staffed counters, citing speed and accessibility as key factors. <strong>[Conclusion]</strong> These results suggest that expanding self-service printing infrastructure can significantly enhance campus efficiency and student satisfaction.<br /><br />
+            <strong>Keywords:</strong> self-service printing, academic productivity, university services, student satisfaction
+          </div>
+
+          <div class="takeaway-box">
+            <strong>Common Mistakes to Avoid:</strong> Exceeding 300 words, omitting core elements, overusing unexplained jargon, using first-person <em>I/we</em>, inserting citations, or copy-pasting sentences directly from the thesis body.
+          </div>
+        `
+      },
+      {
+        id: 2,
+        number: "Module 02",
+        meeting: "Meeting 3",
+        category: "Reading & Grammar",
+        group: "Group 12",
+        presenters: "Group 12 (TI 2C)",
+        title: "Reading Technical Documentation: Foundations & Document Anatomy",
+        excerpt: "Understanding structural rigor in IT guides, product vs. process documentation, 6-part document anatomy, and intensive reading strategies.",
+        keywords: ["Technical Documentation", "API", "SDK", "ADR", "Architecture", "Skimming", "Scanning", "Intensive Reading", "Troubleshooting", "TOC", "Version Alignment"],
+        content: `
+          <h4>Foundations of Rigor in IT</h4>
+          <p>Technical documentation provides structural precision in digital guides (system architecture, hardware setup, domain mechanics). For IT students, it:</p>
+          <ul>
+            <li><strong>Reduces Ambiguity:</strong> Translates system requirements into accurate implementation.</li>
+            <li><strong>Clarifies Component Interaction:</strong> Explains how APIs and cross-functional modules interact without trial-and-error.</li>
+            <li><strong>Supports Maintainability:</strong> Keeps complex codebases usable across years of updates.</li>
+          </ul>
+
+          <h4>Product vs. Process Documentation</h4>
+          <ul>
+            <li><strong>Product Documentation:</strong>
+              <ul>
+                <li><em>System Documentation (Developers):</em> API References, SDK guides, Architecture Specs, Software Release Notes.</li>
+                <li><em>User Documentation (End-Users):</em> User Manuals, Installation Guides, Release Notes.</li>
+              </ul>
+            </li>
+            <li><strong>Process Documentation:</strong> Records the project lifecycle—Architecture Decision Records (ADR), Test Plans &amp; Bug Reports, Agile Sprint Backlogs &amp; Meeting Notes.</li>
+          </ul>
+
+          <h4>6-Part Standard Document Anatomy</h4>
+          <ol>
+            <li><strong>Metadata &amp; Title Header:</strong> Version (e.g., v2.1), Tech Stack, Last Updated Timestamp.</li>
+            <li><strong>Table of Contents (TOC):</strong> Rapid outline navigation.</li>
+            <li><strong>Overview / Introduction:</strong> Core technical purpose and problem statement.</li>
+            <li><strong>Prerequisites &amp; Core Setup:</strong> System requirements and sequential setup steps.</li>
+            <li><strong>Code Snippets &amp; Parameters:</strong> Syntax blocks and data type specifications.</li>
+            <li><strong>Troubleshooting:</strong> Common error resolution for edge cases.</li>
+          </ol>
+
+          <h4>Reading Strategies &amp; IT Student Best Practices</h4>
+          <ul>
+            <li><strong>Skimming:</strong> Scanning headings, summaries, and TOC for high-level architecture.</li>
+            <li><strong>Scanning:</strong> Targeted search for keywords, function signatures, parameters, or error codes.</li>
+            <li><strong>Intensive Reading:</strong> Deep focus on code blocks, edge conditions, and config flags to prevent syntax/logic errors and guarantee secure framework integration.</li>
+          </ul>
+          <div class="takeaway-box">
+            <strong>Best Practices:</strong> Always verify version alignment with your project's framework/library, avoid mindless reliance on auto-translators that ruin domain terms, and prioritize official documentation over secondary blogs.
+          </div>
+        `
+      },
+      {
+        id: 3,
+        number: "Module 03",
+        meeting: "Meeting 4",
+        category: "Reading & Grammar",
+        group: "Group 7",
+        presenters: "Iyoshi Abidzar S, Hanif Farel Vahid H",
+        title: "Effective Strategies & Vocabulary for Technical Documentation",
+        excerpt: "Overcoming non-native reading challenges using ESP frameworks, active reading, sentence parsing, visual aids, and technical vocabulary clues.",
+        keywords: ["ESP", "Hutchinson", "Waters", "Grellet", "Nation", "Skimming", "Scanning", "Active Reading", "Parsing", "Visual Aids", "Jargon", "Acronyms", "Context Clues"],
+        content: `
+          <h4>Challenges for Non-Native IT Readers</h4>
+          <ul>
+            <li><strong>Specialized Technical Jargon:</strong> Rigid terms whose meanings often differ from everyday English.</li>
+            <li><strong>Complex Sentence Structures:</strong> Lengthy, information-dense clauses that can cause misinterpretation.</li>
+            <li><strong>Dense Multimodal Formats:</strong> Prose intertwined with code snippets, diagrams, and tables.</li>
+          </ul>
+
+          <h4>ESP Theoretical Framework</h4>
+          <div class="chip-row">
+            <span class="chip">ESP Approach (Hutchinson &amp; Waters, 1987)</span>
+            <span class="chip">Skimming &amp; Scanning (Grellet, 1981)</span>
+            <span class="chip">Vocabulary-in-Context (Nation, 2001)</span>
+          </div>
+
+          <h4>Core Reading Strategies</h4>
+          <ol>
+            <li><strong>Skimming &amp; Scanning:</strong> Skim titles, subheadings, and opening sentences for an overview; scan targeted sections like <em>"Installation"</em> or <em>"Getting Started"</em> to save time.</li>
+            <li><strong>Active Reading &amp; Parsing:</strong> Highlight key sections, take brief notes, and ask questions. Use <em>parsing</em> to break long conditional sentences into manageable units: <strong>Condition → Action → Result</strong>.</li>
+            <li><strong>Utilizing Visual Aids:</strong> Treat flowcharts, tables, screenshots, and code snippets as integrated complements to written text to clarify abstract or procedural explanations.</li>
+          </ol>
+
+          <div class="takeaway-box">
+            <strong>Vocabulary Mastery:</strong> Recognize meaning shifts in technical terms, leverage context clues, and build familiarity with standard IT abbreviations and acronyms.
+          </div>
+        `
+      },
+      {
+        id: 4,
+        number: "Module 04",
+        meeting: "Meeting 5",
+        category: "Reading & Grammar",
+        group: "Group 3",
+        presenters: "Muhammad Azka Syamil Jundulloh, Endang Sri Wahyuni",
+        title: "Grammar & Real Practice: Daily Communication Foundation",
+        excerpt: "Mastering Simple Present, Simple Past, and Present Continuous tenses to communicate daily routines, past milestones, and current activities clearly.",
+        keywords: ["Grammar", "Tenses", "Simple Present", "Simple Past", "Present Continuous", "Formula", "Time Signals", "Daily Communication"],
+        content: `
+          <h4>Role of Grammar in Communication</h4>
+          <p>Grammar is the system of rules governing verbs, nouns, pronouns, adjectives, and tenses so ideas are arranged clearly and misunderstandings are minimized in both speaking and writing.</p>
+
+          <h4>3 Core Tenses Comparison Table</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Tense &amp; Function</th><th>Positive / Negative / Question</th><th>Time Signals &amp; Example</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simple Present</strong><br />Routines, habits, general facts</td>
+                  <td>
+                    (+) S + V1(s/es) + O<br />
+                    (-) S + do/does not + V1 + O<br />
+                    (?) Do/Does + S + V1 + O?
+                  </td>
+                  <td><em>every day, usually, always, often, sometimes</em><br />"She studies English every day."</td>
+                </tr>
+                <tr>
+                  <td><strong>Simple Past</strong><br />Completed past events</td>
+                  <td>
+                    (+) S + V2 + O<br />
+                    (-) S + did not + V1 + O<br />
+                    (?) Did + S + V1 + O?
+                  </td>
+                  <td><em>yesterday, last week, last night, ago</em><br />"I visited my friend yesterday."</td>
+                </tr>
+                <tr>
+                  <td><strong>Present Continuous</strong><br />Actions happening now</td>
+                  <td>
+                    (+) S + am/is/are + V-ing + O<br />
+                    (-) S + am/is/are + not + V-ing + O<br />
+                    (?) Am/Is/Are + S + V-ing + O?
+                  </td>
+                  <td><em>now, right now, at the moment</em><br />"I am studying English now."</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Real Practice Context ("Daily Student Life")</h4>
+          <div class="callout">
+            "My name is Andi, and I am a university student. I <strong>usually go</strong> to campus in the morning and attend my classes. Today, I <strong>am studying</strong> English with my classmates. Yesterday, I <strong>studied</strong> at home and <strong>worked</strong> on my assignment. Tomorrow, I <strong>will continue</strong> working on my project."
+          </div>
+        `
+      },
+      {
+        id: 5,
+        number: "Module 05",
+        meeting: "Meeting 6",
+        category: "Presentation",
+        group: "Group 5",
+        presenters: "Rifdah Safa Ramadhani, Amanda Fitriyah",
+        title: "Presentation Skills: Preparation, Structure & Delivery",
+        excerpt: "Building clear, organized presentations with signposting phrases, confident body language, balanced voice delivery, and polite Q&A expressions.",
+        keywords: ["Presentation", "Introduction", "Body", "Conclusion", "Signposting", "Body Language", "Pronunciation", "Visual Aids", "Q&A"],
+        content: `
+          <h4>Definition, Purpose &amp; 3-Part Structure</h4>
+          <p>A presentation delivers information, ideas, or project results clearly to inform, explain, or persuade an audience.</p>
+          <ul>
+            <li><strong>Introduction:</strong> Greet the audience, introduce yourself, and state the topic clearly.</li>
+            <li><strong>Body:</strong> Explain main points logically using signposting phrases: <em>"First, I would like to explain..."</em>, <em>"Next, let's talk about..."</em>, <em>"The second point is..."</em>, <em>"For example..."</em>, <em>"As you can see..."</em></li>
+            <li><strong>Conclusion:</strong> Summarize key takeaways, thank the audience, and invite questions.</li>
+          </ul>
+
+          <h4>Delivery Pillars</h4>
+          <ul>
+            <li><strong>Body Language:</strong> Maintain eye contact, stand confidently, use natural hand gestures, and avoid reading slides excessively.</li>
+            <li><strong>Voice &amp; Pronunciation:</strong> Speak clearly at an appropriate volume and pace—neither too fast nor too slow.</li>
+            <li><strong>Visual Aids:</strong> Use PowerPoint slides, charts, images, and videos to enhance interest without overcrowding slides with text.</li>
+          </ul>
+
+          <h4>Handling Q&amp;A Expressions</h4>
+          <div class="chip-row">
+            <span class="chip">"Thank you for your question."</span>
+            <span class="chip">"That is a good question."</span>
+            <span class="chip">"In my opinion..."</span>
+            <span class="chip">"Based on the information..."</span>
+            <span class="chip">"I'm sorry, I don't know the answer to that question."</span>
+          </div>
+
+          <div class="takeaway-box">
+            <strong>7 Essential Tips:</strong> Know your topic well, practice beforehand, speak clearly &amp; confidently, maintain eye contact, use simple slides, manage your time, and stay calm in Q&amp;A.
+          </div>
+        `
+      },
+      {
+        id: 6,
+        number: "Module 06",
+        meeting: "Meeting 7",
+        category: "Presentation",
+        group: "Group 10",
+        isMyGroup: true,
+        presenters: "Hasbi Ashshiddiq, Kamila Putri H, Amanda Aulia P",
+        title: "Presentation Skills: Verbal, Nonverbal & Visual Mastery",
+        excerpt: "My presentation group's deep dive into the 4 elements of effective presentations, verbal vs. nonverbal synergy, visual aids toolkit, and Q&A workflow.",
+        keywords: ["Group 10", "Hasbi", "Presentation", "Verbal", "Nonverbal", "Visual Aids", "Q&A", "Listen Think Clarify Answer", "Formula"],
+        content: `
+          <h4>Core Scope &amp; 4 Elements of an Effective Presentation</h4>
+          <p>Presentation skills empower students and professionals to organize materials, engage audiences, build confidence, and support academic and career growth.</p>
+          <ol>
+            <li><strong>Clear Content</strong> — Focused, accurate, and relevant ideas.</li>
+            <li><strong>Good Organization</strong> — Logical flow from opening to closing.</li>
+            <li><strong>Appropriate Visual Aids</strong> — Clean media that reinforces understanding.</li>
+            <li><strong>Confident Delivery</strong> — Composed, audible, and engaging presence.</li>
+          </ol>
+
+          <h4>Verbal vs. Nonverbal Communication</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Verbal Communication</th><th>Nonverbal Communication</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Words, language choice, voice projection, clarity, and intonation.</td>
+                  <td>Eye contact, facial expressions, hand gestures, posture, and controlled body movements.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Visual Aids Toolkit &amp; Q&amp;A Workflow</h4>
+          <ul>
+            <li><strong>Visual Aids:</strong> Slides, pictures, charts, tables, diagrams, and videos help simplify complex data, highlight key takeaways, sustain interest, and boost audience retention.</li>
+            <li><strong>Q&amp;A Workflow:</strong> <strong>Listen → Think → Clarify → Answer</strong> — respond concisely, stay calm and polite, and be honest if you do not know an answer.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Presentation Success Formula:</strong> Preparation + Communication + Visual Aids + Confidence + Practice.
+          </div>
+        `
+      },
+      {
+        id: 7,
+        number: "Module 07",
+        meeting: "Meeting 9",
+        category: "Email & Report",
+        group: "Group 2",
+        presenters: "Shevrina Zahwarani Permana, Alfia Shifa Rahayu",
+        title: "Mastering Professional Email Writing",
+        excerpt: "Writing clear, concise, and polite workplace emails with proper 5-part structure, respectful phrasing, and professional email etiquette.",
+        keywords: ["Email", "Subject Line", "Greeting", "Etiquette", "Polite", "Concise", "Workplace Communication", "Attachments"],
+        content: `
+          <h4>Purpose &amp; 5 Main Parts of a Professional Email</h4>
+          <p>Professional emails enable clear, polite, and confident communication with lecturers, colleagues, managers, clients, or partners.</p>
+          <ol>
+            <li><strong>Subject Line:</strong> Clearly summarizes the email's main topic.</li>
+            <li><strong>Greeting:</strong> Addresses the recipient politely.</li>
+            <li><strong>Opening Sentence:</strong> States the purpose of writing immediately.</li>
+            <li><strong>Body:</strong> Presents main information, questions, or requests in short, focused paragraphs.</li>
+            <li><strong>Closing &amp; Signature:</strong> Ends politely with a sign-off and the sender's name.</li>
+          </ol>
+
+          <h4>Polite &amp; Concise Phrasing Contrast</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Blunt / Informal (Avoid)</th><th>Polite / Professional (Use)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>"Send me the report now"</td>
+                  <td>"Could you please send me the report when you have time?"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="takeaway-box">
+            <strong>Email Etiquette Checklist:</strong> Double-check the recipient's address, spelling, grammar, and attachments before sending; avoid slang, excessive emojis, ALL CAPS, or rude wording; reply within a reasonable timeframe.
+          </div>
+        `
+      },
+      {
+        id: 8,
+        number: "Module 08",
+        meeting: "Meeting 10",
+        category: "Email & Report",
+        group: "Group 9",
+        presenters: "Yasyfa' Sayyidul Awwal Al Mubin, Naufal Nur Adli Hidayat",
+        title: "Professional Email & Report in Academic and Workplace Life",
+        excerpt: "Applying 4-step email anatomy, model academic submissions, 5 report classifications, and 3-phase report architecture to IT projects.",
+        keywords: ["Email Anatomy", "Assignment Submission", "Academic Report", "Technical Report", "Progress Report", "Business Report", "Incident Report", "Website Development"],
+        content: `
+          <h4>4-Step Professional Email Anatomy &amp; Model Template</h4>
+          <p><strong>Sequence:</strong> 01 Subject Line → 02 Greeting &amp; Opening → 03 Main Message → 04 Closing &amp; Sign-off.</p>
+          <div class="callout-mono">Subject: English Assignment Submission
+
+Dear Mr. Brown,
+
+I am writing to submit my English assignment. Please find the assignment attached to this email.
+
+Thank you for your time and attention.
+
+Best regards,
+[Your Name]</div>
+
+          <h4>Report Classification (5 Types)</h4>
+          <ul>
+            <li><strong>Academic Reports:</strong> Document experiments, projects, and scholarly studies.</li>
+            <li><strong>Technical Reports:</strong> Detail technical specifications, engineering data, or product designs.</li>
+            <li><strong>Progress Reports:</strong> Track ongoing status, milestones achieved, and next steps.</li>
+            <li><strong>Business Reports:</strong> Support decision-making, market evaluations, and commercial strategy.</li>
+            <li><strong>Incident Reports:</strong> Record unexpected events, safety issues, and corrective measures.</li>
+          </ul>
+
+          <h4>3-Phase Report Architecture &amp; IT Example</h4>
+          <ol>
+            <li><strong>Foundation:</strong> Title &amp; Introduction (scope, background, objectives).</li>
+            <li><strong>Process &amp; Results:</strong> Method &amp; Findings (procedure and factual outcomes).</li>
+            <li><strong>Synthesis:</strong> Discussion, Conclusion &amp; Recommendations.</li>
+          </ol>
+          <div class="takeaway-box">
+            <strong>IT Practical Example:</strong> A <em>Website Development Progress Report</em> documents completed requirement analysis and UI design, ongoing development/testing, and recommends further responsive testing to fix screen-size issues.
+          </div>
+        `
+      },
+      {
+        id: 9,
+        number: "Module 09",
+        meeting: "Meeting 11",
+        category: "Email & Report",
+        group: "Group 11",
+        presenters: "Dewi Septi Anjani, Siti Aida Fitriyah, Nazwa Amaliah",
+        title: "Professional Report Writing: Types, Structure & Ethics",
+        excerpt: "Understanding the 9 characteristics of high-quality reports, 7 report types, 5 writing steps, and ethical reporting standards.",
+        keywords: ["Professional Report", "Informational", "Analytical", "Feasibility", "Evaluation", "Ethics", "Plagiarism", "Confidentiality", "Writing Steps"],
+        content: `
+          <h4>Definition, Purpose &amp; 9 Characteristics</h4>
+          <p>A professional report is a formal written document presenting facts, observations, research, or analysis to inform, evaluate activities, identify problems, give recommendations, and support decisions.</p>
+          <div class="chip-row">
+            <span class="chip">Clear</span><span class="chip">Accurate</span><span class="chip">Objective</span>
+            <span class="chip">Complete</span><span class="chip">Well-organized</span><span class="chip">Concise</span>
+            <span class="chip">Relevant</span><span class="chip">Professional</span><span class="chip">Consistent</span>
+          </div>
+
+          <h4>7 Report Types</h4>
+          <p>Informational, Analytical, Progress, Research, Incident, Feasibility, and Evaluation reports.</p>
+
+          <h4>Full Structure &amp; 5 Writing Steps</h4>
+          <ul>
+            <li><strong>Full Structure:</strong> Title page, Summary, Introduction, Methodology, Findings, Conclusion, Recommendations, and References.</li>
+            <li><strong>5 Writing Steps:</strong> Set purpose &amp; readers → Collect &amp; organize information → Write → Review → Finalize.</li>
+          </ul>
+
+          <div class="takeaway-box">
+            <strong>Language, Ethics &amp; Common Mistakes:</strong> Use formal, honest, accurate, objective language with correct grammar; avoid plagiarism, protect confidential information, and eliminate unclear purpose or incomplete data.
+          </div>
+        `
+      },
+      {
+        id: 10,
+        number: "Module 10",
+        meeting: "Meeting 12",
+        category: "Discussion & Interview",
+        group: "Group 1",
+        presenters: "Nana Irawan, Fardhan Ali Fahrezy",
+        title: "Group Discussion: Definition, Formats, Roles & Etiquette",
+        excerpt: "Exploring discussion formats, group roles, Tuckman's (1965) 4-stage team model, polite expressions, and essential etiquette.",
+        keywords: ["Discussion", "Panel", "Roundtable", "Symposium", "Forum", "Debate", "Tuckman", "Forming", "Storming", "Norming", "Performing", "Moderator", "Etiquette"],
+        content: `
+          <h4>5 Core Purposes &amp; Discussion Formats</h4>
+          <p>Discussions bring people together to share perspectives, solve problems collaboratively, reach consensus, build critical thinking, and strengthen communication.</p>
+          <ul>
+            <li><strong>Types:</strong> <em>Topic-Based Discussion</em> (current/social/abstract issues) and <em>Role-Play Discussion</em> (assigned viewpoints to build empathy and creativity).</li>
+            <li><strong>5 Formats:</strong> <em>Panel</em> (moderator + panel), <em>Roundtable</em> (informal, ≤5 people), <em>Symposium</em> (short speeches on facets of one topic), <em>Forum</em> (open public assembly), and <em>Debate</em> (formal contest &amp; rebuttals).</li>
+          </ul>
+
+          <h4>Roles, Stages &amp; Tuckman's (1965) Group Development</h4>
+          <ul>
+            <li><strong>Roles:</strong> Moderator/Leader (guides topic, time, quiet members), Note-Taker/Secretary (records points &amp; conclusion), Active Participants.</li>
+            <li><strong>Stages:</strong> Opening → Body → Closing (Tip: take 5–10 minutes to organize thoughts before starting).</li>
+            <li><strong>Tuckman's Model:</strong> <strong>Forming</strong> (polite/anxious) → <strong>Storming</strong> (differences appear) → <strong>Norming</strong> (working rules agreed) → <strong>Performing</strong> (effective teamwork). <em>Disagreement is normal and manageable.</em></li>
+          </ul>
+
+          <h4>Useful Expressions</h4>
+          <ul>
+            <li><strong>Giving opinion:</strong> "In my opinion..." | <strong>Asking:</strong> "What do you think of...?"</li>
+            <li><strong>Agreeing:</strong> "I couldn't agree more." | <strong>Partly agreeing:</strong> "That might be true, but..."</li>
+            <li><strong>Disagreeing politely:</strong> "I understand your point, but have we considered...?"</li>
+            <li><strong>Interrupting:</strong> "Can I add something here?" | <strong>Summarizing:</strong> "To sum up our discussion..."</li>
+          </ul>
+
+          <div class="takeaway-box">
+            <strong>Do's &amp; Don'ts:</strong> Listen actively, justify opinions, and show positive body language. Never interrupt rudely, dominate or stay completely silent, hold side conversations, make discriminatory remarks, or memorize robotic scripts.
+          </div>
+        `
+      },
+      {
+        id: 11,
+        number: "Module 11",
+        meeting: "Meeting 13",
+        category: "Discussion & Interview",
+        group: "Group 6",
+        presenters: "Delon Nurjati, Muhammad Daffa Hilmi Yudhistiro",
+        title: "Discussion & Interview Practice: S.T.A.R. & Etiquette",
+        excerpt: "Structuring compelling interview responses using Present–Past–Future self-introductions and the S.T.A.R. method across 3 interview stages.",
+        keywords: ["Interview", "STAR", "Situation", "Task", "Action", "Result", "Present Past Future", "Internship", "Scholarship", "Etiquette"],
+        content: `
+          <h4>Student Interview Types &amp; 3 Stages</h4>
+          <ul>
+            <li><strong>3 Common Types:</strong> Job &amp; Internship Interview, Scholarship / Campus Organization Interview, and Informational / Research Interview.</li>
+            <li><strong>3 Stages:</strong>
+              <ol>
+                <li><em>Introduction:</em> Greeting, positive first impression (smile, eye contact, posture), brief self-introduction.</li>
+                <li><em>Main Q&amp;A Session:</em> Structured, honest answers on background, strengths, teamwork, and problem-solving.</li>
+                <li><em>Closing:</em> Candidate asks thoughtful questions and thanks the interviewer.</li>
+              </ol>
+            </li>
+          </ul>
+
+          <h4>Structured Answer Frameworks</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Present – Past – Future (Self-Introduction)</th><th>S.T.A.R. Concept (Experience &amp; Problem-Solving)</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Present:</strong> Current status, major, academic interest.<br />
+                    <strong>Past:</strong> Previous clubs, committees, class projects.<br />
+                    <strong>Future:</strong> Why applying &amp; expected contribution.
+                  </td>
+                  <td>
+                    <strong>Situation:</strong> Background/context of the event.<br />
+                    <strong>Task:</strong> Goal or problem to handle.<br />
+                    <strong>Action:</strong> Specific steps you took.<br />
+                    <strong>Result:</strong> Positive outcome &amp; lesson learned.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="takeaway-box">
+            <strong>Interview Etiquette:</strong> Listen actively, speak clearly and concisely, and maintain positive posture and nodding; avoid interrupting, dominating/silence, or reciting robotic memorized scripts.
+          </div>
+        `
+      },
+      {
+        id: 12,
+        number: "Module 12",
+        meeting: "Meeting 14",
+        category: "Discussion & Interview",
+        group: "Group 4",
+        presenters: "Group 4 (TI 2C)",
+        title: "IT Interview Practice: Technical & Psychological Playbook",
+        excerpt: "Mastering IT recruitment through Stoic preparation, Patrick Jane frame control, Memory Palace encoding, and live-demo crisis management.",
+        keywords: ["IT Interview", "Stoic", "Premeditatio Malorum", "Amor Fati", "Patrick Jane", "Memory Palace", "Redis", "Kafka", "API Gateway", "Crisis Management", "Live Demo"],
+        content: `
+          <h4>The Engineer's Blind Spot &amp; Stoic Preparation</h4>
+          <p><strong>Core Principle:</strong> Technical skills (algorithms, syntax, portfolio apps) get you into the room; psychological mastery (grace under pressure, real-time calibration, equal frame control) gets you the offer.</p>
+          <ul>
+            <li><strong>Premeditatio Malorum:</strong> Visualize worst-case crashes or tough critiques beforehand to desensitize panic reflexes.</li>
+            <li><strong>Amor Fati Reframing:</strong> Zero ego—separate code from self-worth and treat critique as free system debugging.</li>
+            <li><strong>The Mentalist (Patrick Jane) Method:</strong> Read micro-expressions, adopt an <em>Equal-Status Frame</em> (act like a consulting peer), and use disarming charm (warm authenticity).</li>
+          </ul>
+
+          <h4>Cognitive Engine: Memory Palace &amp; Technical Pitching</h4>
+          <ul>
+            <li><strong>Memory Palace &amp; Absurd Linking:</strong> Anchor company facts in familiar room spots using bizarre imagery (e.g., <em>giant red padlock covered in tomato sauce on closet = Redis Distributed Lock</em>). Natural walkthrough: <strong>1. API Gateway → 2. Kafka Queue → 3. Redis Lock → 4. Primary DB</strong>.</li>
+            <li><strong>1-on-1 Pitching:</strong> Pitch the <em>WHY</em> (justify trade-offs over buzzwords), zero slide reading, and calibrate depth via interviewer facial cues.</li>
+          </ul>
+
+          <h4>Crisis Management Playbook</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Crisis Scenario</th><th>Amateur Reaction</th><th>Best Response</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Harsh Code Critique</strong></td><td>Defensive arguing</td><td>2-second pause + validate trade-off</td></tr>
+                <tr><td><strong>Live Demo Crash</strong></td><td>Repeated panic apologies</td><td>Inspect logs calmly + explain root cause</td></tr>
+                <tr><td><strong>Unknown Tech Stack</strong></td><td>Random bluffing</td><td>Admit gap + deduce from first principles</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>End-to-End Execution Blueprint:</strong><br />
+            1. <strong>Opening Hook:</strong> "Loved your engineering blog on Kafka migration."<br />
+            2. <strong>Defending Code:</strong> "Valid latency point. Redis locks solved our race conditions."<br />
+            3. <strong>Reverse Frame Close:</strong> "How does your team balance hotfixes against architectural debt?"
+          </div>
+        `
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Academic Writing",
+      "Reading & Grammar",
+      "Presentation",
+      "Email & Report",
+      "Discussion & Interview"
+    ];
+
+    // Application State
+    let state = {
+      category: "All",
+      search: "",
+      view: "grid", // "grid" | "reader"
+      activeModalIndex: null
+    };
+
+    // DOM References
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const iconSun = document.getElementById("iconSun");
+    const iconMoon = document.getElementById("iconMoon");
+    const printBtn = document.getElementById("printBtn");
+    const heroPrintBtn = document.getElementById("heroPrintBtn");
+
+    const portraitFrame = document.getElementById("portraitFrame");
+    const swapPhotoBtn = document.getElementById("swapPhotoBtn");
+    const photoUploadInput = document.getElementById("photoUploadInput");
+    const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+    const filterPillsEl = document.getElementById("filterPills");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const gridViewBtn = document.getElementById("gridViewBtn");
+    const readerViewBtn = document.getElementById("readerViewBtn");
+
+    const modulesGridEl = document.getElementById("modulesGrid");
+    const readerListEl = document.getElementById("readerList");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalProgress = document.getElementById("modalProgress");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const prevModuleBtn = document.getElementById("prevModuleBtn");
+    const nextModuleBtn = document.getElementById("nextModuleBtn");
+
+    /* ========================================================================
+       THEME MANAGEMENT (PERSISTED IN LOCALSTORAGE)
+       ======================================================================== */
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("hasbi-portfolio-theme", theme);
+      iconSun.style.display = theme === "dark" ? "block" : "none";
+      iconMoon.style.display = theme === "dark" ? "none" : "block";
+    }
+
+    const savedTheme = localStorage.getItem("hasbi-portfolio-theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    /* ========================================================================
+       PRINT / PDF HANDLER (AUTO-SWITCHES TO FULL READER FOR CLEAN OUTPUT)
+       ======================================================================== */
+    function handlePrint() {
+      const previousView = state.view;
+      if (state.view !== "reader") {
+        setView("reader");
+      }
+      window.print();
+      if (previousView !== "reader") {
+        setView(previousView);
+      }
+    }
+
+    printBtn.addEventListener("click", handlePrint);
+    heroPrintBtn.addEventListener("click", handlePrint);
+
+    /* ========================================================================
+       PROFILE PHOTO LIGHTBOX & LOCAL SWAP
+       ======================================================================== */
+    function openLightbox() {
+      lightboxBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightboxBackdrop.classList.remove("open");
+      if (state.activeModalIndex === null) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    portraitFrame.addEventListener("click", openLightbox);
+    portraitFrame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+
+    closeLightboxBtn.addEventListener("click", closeLightbox);
+    lightboxBackdrop.addEventListener("click", (e) => {
+      if (e.target === lightboxBackdrop) closeLightbox();
+    });
+
+    swapPhotoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      photoUploadInput.click();
+    });
+
+    photoUploadInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        document.querySelectorAll(".profile-photo-sync").forEach((img) => {
+          img.src = dataUrl;
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ========================================================================
+       FILTERING & RENDERING
+       ======================================================================== */
+    function getFilteredModules() {
+      const q = state.search.trim().toLowerCase();
+      return MODULES.filter((m) => {
+        const matchesCat = state.category === "All" || m.category === state.category;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          m.number,
+          m.meeting,
+          m.category,
+          m.group,
+          m.presenters,
+          m.title,
+          m.excerpt,
+          m.keywords.join(" "),
+          m.content.replace(/<[^>]*>/g, " ")
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderPills() {
+      filterPillsEl.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === "All"
+          ? MODULES.length
+          : MODULES.filter((m) => m.category === cat).length;
+        const active = state.category === cat ? "active" : "";
+        return `<button class="pill ${active}" type="button" data-category="${cat}">${cat} (${count})</button>`;
+      }).join("");
+
+      filterPillsEl.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.getAttribute("data-category");
+          renderPills();
+          renderModules();
+        });
+      });
+    }
+
+    function renderModules() {
+      const filtered = getFilteredModules();
+
+      if (filtered.length === 0) {
+        const emptyHtml = `
+          <div class="empty-state">
+            <strong>No modules match "${state.search}"</strong>
+            <p style="margin:6px 0 0;">Try searching for keywords like <em>IMRAD</em>, <em>STAR</em>, <em>Tuckman</em>, <em>Redis</em>, or <em>Skimming</em>.</p>
+          </div>
+        `;
+        modulesGridEl.innerHTML = emptyHtml;
+        readerListEl.innerHTML = emptyHtml;
+        return;
+      }
+
+      // Render Grid View
+      modulesGridEl.innerHTML = filtered.map((m) => `
+        <button class="module-card" type="button" data-id="${m.id}" aria-label="Open ${m.number}: ${m.title}">
+          <div class="card-top">
+            <span class="module-num">${m.number}</span>
+            <span class="meeting-pill">${m.meeting}</span>
+          </div>
+          ${m.isMyGroup ? `<span class="my-group-badge">★ My Presentation Group</span>` : ""}
+          <h3 class="card-title">${m.title}</h3>
+          <p class="card-excerpt">${m.excerpt}</p>
+          <div class="card-footer">
+            <span>${m.group} • ${m.category}</span>
+            <span class="card-cta">Read →</span>
+          </div>
+        </button>
+      `).join("");
+
+      modulesGridEl.querySelectorAll(".module-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = Number(card.getAttribute("data-id"));
+          const idx = MODULES.findIndex((item) => item.id === id);
+          openModal(idx);
+        });
+      });
+
+      // Render Full Syllabus Reader View
+      readerListEl.innerHTML = filtered.map((m) => `
+        <article class="reader-article">
+          <div class="reader-meta">
+            <span class="tag-accent">${m.number}</span>
+            <span>•</span>
+            <span>${m.meeting}</span>
+            <span>•</span>
+            <span>${m.category}</span>
+            <span>•</span>
+            <span>${m.group}</span>
+            ${m.isMyGroup ? `<span class="my-group-badge" style="margin:0;">★ My Presentation Group</span>` : ""}
+          </div>
+          <h3 class="reader-title">${m.title}</h3>
+          <p class="reader-presenters"><strong>Presenters:</strong> ${m.presenters}</p>
+          <div class="notes-body">${m.content}</div>
+        </article>
+      `).join("");
+    }
+
+    function setView(viewMode) {
+      state.view = viewMode;
+      const isGrid = viewMode === "grid";
+      modulesGridEl.style.display = isGrid ? "grid" : "none";
+      readerListEl.style.display = isGrid ? "none" : "flex";
+      gridViewBtn.classList.toggle("active", isGrid);
+      readerViewBtn.classList.toggle("active", !isGrid);
+      gridViewBtn.setAttribute("aria-selected", String(isGrid));
+      readerViewBtn.setAttribute("aria-selected", String(!isGrid));
+    }
+
+    gridViewBtn.addEventListener("click", () => setView("grid"));
+    readerViewBtn.addEventListener("click", () => setView("reader"));
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+      renderModules();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      renderModules();
+    });
+
+    /* ========================================================================
+       INTERACTIVE READER MODAL & KEYBOARD NAVIGATION
+       ======================================================================== */
+    function openModal(index) {
+      state.activeModalIndex = index;
+      const m = MODULES[index];
+      modalProgress.textContent = `${m.number} of ${MODULES.length} • ${m.meeting} • ${m.category}`;
+      modalTitle.textContent = m.title;
+      modalSub.innerHTML = `<strong>${m.group}</strong> (${m.presenters})${m.isMyGroup ? ' — <span style="color:var(--accent);font-weight:600;">My Presentation Group</span>' : ''}`;
+      modalBody.innerHTML = m.content;
+      modalBody.scrollTop = 0;
+
+      prevModuleBtn.disabled = index === 0;
+      nextModuleBtn.disabled = index === MODULES.length - 1;
+      prevModuleBtn.style.opacity = index === 0 ? "0.45" : "1";
+      nextModuleBtn.style.opacity = index === MODULES.length - 1 ? "0.45" : "1";
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeModalIndex = null;
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    prevModuleBtn.addEventListener("click", () => {
+      if (state.activeModalIndex > 0) openModal(state.activeModalIndex - 1);
+    });
+
+    nextModuleBtn.addEventListener("click", () => {
+      if (state.activeModalIndex < MODULES.length - 1) openModal(state.activeModalIndex + 1);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxBackdrop.classList.contains("open")) {
+        closeLightbox();
+        return;
+      }
+      if (state.activeModalIndex === null) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft" && state.activeModalIndex > 0) openModal(state.activeModalIndex - 1);
+      if (e.key === "ArrowRight" && state.activeModalIndex < MODULES.length - 1) openModal(state.activeModalIndex + 1);
+    });
+
+    // Initial Render
+    renderPills();
+    renderModules();
+  </script>
+</body>
+</html>
