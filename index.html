@@ -2168,7 +2168,6 @@ Best regards,
           m.title,
           m.excerpt,
           m.keywords.join(" "),
-          m.content.replace(/<[^>]*>/g, " ")
         ].join(" ").toLowerCase();
         return haystack.includes(q);
       });
